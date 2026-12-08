@@ -32,6 +32,10 @@ const (
 	AgentService_GetAgentsByUser_FullMethodName    = "/fusion.proto.agent.AgentService/GetAgentsByUser"
 	AgentService_GetAgentsByProject_FullMethodName = "/fusion.proto.agent.AgentService/GetAgentsByProject"
 	AgentService_GetAgentUsers_FullMethodName      = "/fusion.proto.agent.AgentService/GetAgentUsers"
+	AgentService_AgentUpChain_FullMethodName       = "/fusion.proto.agent.AgentService/AgentUpChain"
+	AgentService_AgentDownChain_FullMethodName     = "/fusion.proto.agent.AgentService/AgentDownChain"
+	AgentService_AgentUpChainList_FullMethodName   = "/fusion.proto.agent.AgentService/AgentUpChainList"
+	AgentService_AgentDownChainList_FullMethodName = "/fusion.proto.agent.AgentService/AgentDownChainList"
 )
 
 // AgentServiceClient is the client API for AgentService service.
@@ -48,6 +52,14 @@ type AgentServiceClient interface {
 	GetAgentsByProject(ctx context.Context, in *GetAgentsByProjectRequest, opts ...grpc.CallOption) (*AllAgentsResponse, error)
 	// 获取渠道用户列表
 	GetAgentUsers(ctx context.Context, in *GetAgentUsersRequest, opts ...grpc.CallOption) (*GetAgentUsersResponse, error)
+	// 获取渠道上级链路树
+	AgentUpChain(ctx context.Context, in *AgentIDRequest, opts ...grpc.CallOption) (*AgentTreeResponse, error)
+	// 获取渠道下级链路树
+	AgentDownChain(ctx context.Context, in *AgentIDRequest, opts ...grpc.CallOption) (*AgentTreeResponse, error)
+	// 获取渠道上级链路列表
+	AgentUpChainList(ctx context.Context, in *AgentIDRequest, opts ...grpc.CallOption) (*AgentShortListResponse, error)
+	// 获取渠道下级链路列表
+	AgentDownChainList(ctx context.Context, in *AgentIDRequest, opts ...grpc.CallOption) (*AgentShortListResponse, error)
 }
 
 type agentServiceClient struct {
@@ -98,6 +110,46 @@ func (c *agentServiceClient) GetAgentUsers(ctx context.Context, in *GetAgentUser
 	return out, nil
 }
 
+func (c *agentServiceClient) AgentUpChain(ctx context.Context, in *AgentIDRequest, opts ...grpc.CallOption) (*AgentTreeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentTreeResponse)
+	err := c.cc.Invoke(ctx, AgentService_AgentUpChain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentServiceClient) AgentDownChain(ctx context.Context, in *AgentIDRequest, opts ...grpc.CallOption) (*AgentTreeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentTreeResponse)
+	err := c.cc.Invoke(ctx, AgentService_AgentDownChain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentServiceClient) AgentUpChainList(ctx context.Context, in *AgentIDRequest, opts ...grpc.CallOption) (*AgentShortListResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentShortListResponse)
+	err := c.cc.Invoke(ctx, AgentService_AgentUpChainList_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentServiceClient) AgentDownChainList(ctx context.Context, in *AgentIDRequest, opts ...grpc.CallOption) (*AgentShortListResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentShortListResponse)
+	err := c.cc.Invoke(ctx, AgentService_AgentDownChainList_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AgentServiceServer is the server API for AgentService service.
 // All implementations must embed UnimplementedAgentServiceServer
 // for forward compatibility.
@@ -112,6 +164,14 @@ type AgentServiceServer interface {
 	GetAgentsByProject(context.Context, *GetAgentsByProjectRequest) (*AllAgentsResponse, error)
 	// 获取渠道用户列表
 	GetAgentUsers(context.Context, *GetAgentUsersRequest) (*GetAgentUsersResponse, error)
+	// 获取渠道上级链路树
+	AgentUpChain(context.Context, *AgentIDRequest) (*AgentTreeResponse, error)
+	// 获取渠道下级链路树
+	AgentDownChain(context.Context, *AgentIDRequest) (*AgentTreeResponse, error)
+	// 获取渠道上级链路列表
+	AgentUpChainList(context.Context, *AgentIDRequest) (*AgentShortListResponse, error)
+	// 获取渠道下级链路列表
+	AgentDownChainList(context.Context, *AgentIDRequest) (*AgentShortListResponse, error)
 	mustEmbedUnimplementedAgentServiceServer()
 }
 
@@ -133,6 +193,18 @@ func (UnimplementedAgentServiceServer) GetAgentsByProject(context.Context, *GetA
 }
 func (UnimplementedAgentServiceServer) GetAgentUsers(context.Context, *GetAgentUsersRequest) (*GetAgentUsersResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAgentUsers not implemented")
+}
+func (UnimplementedAgentServiceServer) AgentUpChain(context.Context, *AgentIDRequest) (*AgentTreeResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AgentUpChain not implemented")
+}
+func (UnimplementedAgentServiceServer) AgentDownChain(context.Context, *AgentIDRequest) (*AgentTreeResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AgentDownChain not implemented")
+}
+func (UnimplementedAgentServiceServer) AgentUpChainList(context.Context, *AgentIDRequest) (*AgentShortListResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AgentUpChainList not implemented")
+}
+func (UnimplementedAgentServiceServer) AgentDownChainList(context.Context, *AgentIDRequest) (*AgentShortListResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AgentDownChainList not implemented")
 }
 func (UnimplementedAgentServiceServer) mustEmbedUnimplementedAgentServiceServer() {}
 func (UnimplementedAgentServiceServer) testEmbeddedByValue()                      {}
@@ -227,6 +299,78 @@ func _AgentService_GetAgentUsers_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AgentService_AgentUpChain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).AgentUpChain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_AgentUpChain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).AgentUpChain(ctx, req.(*AgentIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentService_AgentDownChain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).AgentDownChain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_AgentDownChain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).AgentDownChain(ctx, req.(*AgentIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentService_AgentUpChainList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).AgentUpChainList(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_AgentUpChainList_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).AgentUpChainList(ctx, req.(*AgentIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentService_AgentDownChainList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).AgentDownChainList(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_AgentDownChainList_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).AgentDownChainList(ctx, req.(*AgentIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AgentService_ServiceDesc is the grpc.ServiceDesc for AgentService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -249,6 +393,22 @@ var AgentService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAgentUsers",
 			Handler:    _AgentService_GetAgentUsers_Handler,
+		},
+		{
+			MethodName: "AgentUpChain",
+			Handler:    _AgentService_AgentUpChain_Handler,
+		},
+		{
+			MethodName: "AgentDownChain",
+			Handler:    _AgentService_AgentDownChain_Handler,
+		},
+		{
+			MethodName: "AgentUpChainList",
+			Handler:    _AgentService_AgentUpChainList_Handler,
+		},
+		{
+			MethodName: "AgentDownChainList",
+			Handler:    _AgentService_AgentDownChainList_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

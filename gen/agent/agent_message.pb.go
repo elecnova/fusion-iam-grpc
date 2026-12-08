@@ -19,7 +19,6 @@ import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	_ "google.golang.org/protobuf/types/known/emptypb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
@@ -561,6 +560,222 @@ func (x *GetAgentUsersResponse) GetData() []*GetAgentUsersResponse_Data {
 	return nil
 }
 
+type AgentIDRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 渠道ID
+	AgentId       string `protobuf:"bytes,1,opt,name=agent_id,proto3" json:"agent_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentIDRequest) Reset() {
+	*x = AgentIDRequest{}
+	mi := &file_agent_agent_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentIDRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentIDRequest) ProtoMessage() {}
+
+func (x *AgentIDRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_agent_agent_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentIDRequest.ProtoReflect.Descriptor instead.
+func (*AgentIDRequest) Descriptor() ([]byte, []int) {
+	return file_agent_agent_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *AgentIDRequest) GetAgentId() string {
+	if x != nil {
+		return x.AgentId
+	}
+	return ""
+}
+
+type AgentTreeResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 渠道ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 渠道名称
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 子节点列表
+	Children      []*AgentTreeResponse `protobuf:"bytes,3,rep,name=children,proto3" json:"children,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentTreeResponse) Reset() {
+	*x = AgentTreeResponse{}
+	mi := &file_agent_agent_message_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentTreeResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentTreeResponse) ProtoMessage() {}
+
+func (x *AgentTreeResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_agent_agent_message_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentTreeResponse.ProtoReflect.Descriptor instead.
+func (*AgentTreeResponse) Descriptor() ([]byte, []int) {
+	return file_agent_agent_message_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *AgentTreeResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AgentTreeResponse) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *AgentTreeResponse) GetChildren() []*AgentTreeResponse {
+	if x != nil {
+		return x.Children
+	}
+	return nil
+}
+
+type AgentShortListResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 渠道ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 渠道名称
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 渠道链路列表
+	Data          []*AgentShortListResponse_Data `protobuf:"bytes,3,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentShortListResponse) Reset() {
+	*x = AgentShortListResponse{}
+	mi := &file_agent_agent_message_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentShortListResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentShortListResponse) ProtoMessage() {}
+
+func (x *AgentShortListResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_agent_agent_message_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentShortListResponse.ProtoReflect.Descriptor instead.
+func (*AgentShortListResponse) Descriptor() ([]byte, []int) {
+	return file_agent_agent_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *AgentShortListResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AgentShortListResponse) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *AgentShortListResponse) GetData() []*AgentShortListResponse_Data {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type AgentIDsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 渠道ID列表
+	Ids           []string `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentIDsResponse) Reset() {
+	*x = AgentIDsResponse{}
+	mi := &file_agent_agent_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentIDsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentIDsResponse) ProtoMessage() {}
+
+func (x *AgentIDsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_agent_agent_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentIDsResponse.ProtoReflect.Descriptor instead.
+func (*AgentIDsResponse) Descriptor() ([]byte, []int) {
+	return file_agent_agent_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *AgentIDsResponse) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
 type GetAgentUsersResponse_Data struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 渠道ID
@@ -575,7 +790,7 @@ type GetAgentUsersResponse_Data struct {
 
 func (x *GetAgentUsersResponse_Data) Reset() {
 	*x = GetAgentUsersResponse_Data{}
-	mi := &file_agent_agent_message_proto_msgTypes[7]
+	mi := &file_agent_agent_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -587,7 +802,7 @@ func (x *GetAgentUsersResponse_Data) String() string {
 func (*GetAgentUsersResponse_Data) ProtoMessage() {}
 
 func (x *GetAgentUsersResponse_Data) ProtoReflect() protoreflect.Message {
-	mi := &file_agent_agent_message_proto_msgTypes[7]
+	mi := &file_agent_agent_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -624,11 +839,65 @@ func (x *GetAgentUsersResponse_Data) GetUserId() string {
 	return ""
 }
 
+type AgentShortListResponse_Data struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 渠道ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 渠道名称
+	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentShortListResponse_Data) Reset() {
+	*x = AgentShortListResponse_Data{}
+	mi := &file_agent_agent_message_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentShortListResponse_Data) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentShortListResponse_Data) ProtoMessage() {}
+
+func (x *AgentShortListResponse_Data) ProtoReflect() protoreflect.Message {
+	mi := &file_agent_agent_message_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentShortListResponse_Data.ProtoReflect.Descriptor instead.
+func (*AgentShortListResponse_Data) Descriptor() ([]byte, []int) {
+	return file_agent_agent_message_proto_rawDescGZIP(), []int{9, 0}
+}
+
+func (x *AgentShortListResponse_Data) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AgentShortListResponse_Data) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 var File_agent_agent_message_proto protoreflect.FileDescriptor
 
 const file_agent_agent_message_proto_rawDesc = "" +
 	"\n" +
-	"\x19agent/agent_message.proto\x12\x12fusion.proto.agent\x1a\x1bbuf/validate/validate.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x9f\x01\n" +
+	"\x19agent/agent_message.proto\x12\x12fusion.proto.agent\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x9f\x01\n" +
 	"\x10AllAgentsRequest\x12!\n" +
 	"\akeyword\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18<R\akeyword\x12*\n" +
 	"\tparent_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18(H\x00R\tparent_id\x88\x01\x01\x12$\n" +
@@ -683,7 +952,22 @@ const file_agent_agent_message_proto_rawDesc = "" +
 	"\x04Data\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
-	"\auser_id\x18\x03 \x01(\tR\auser_idB\xaf\x01\n" +
+	"\auser_id\x18\x03 \x01(\tR\auser_id\"5\n" +
+	"\x0eAgentIDRequest\x12#\n" +
+	"\bagent_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18<R\bagent_id\"z\n" +
+	"\x11AgentTreeResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12A\n" +
+	"\bchildren\x18\x03 \x03(\v2%.fusion.proto.agent.AgentTreeResponseR\bchildren\"\xad\x01\n" +
+	"\x16AgentShortListResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12C\n" +
+	"\x04data\x18\x03 \x03(\v2/.fusion.proto.agent.AgentShortListResponse.DataR\x04data\x1a*\n" +
+	"\x04Data\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"$\n" +
+	"\x10AgentIDsResponse\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\tR\x03idsB\xaf\x01\n" +
 	"\x16com.fusion.proto.agentB\x11AgentMessageProtoP\x01Z\x18fusion.proto.agent;agent\xa2\x02\x03FPA\xaa\x02\x12Fusion.Proto.Agent\xca\x02\x12Fusion\\Proto\\Agent\xe2\x02\x1eFusion\\Proto\\Agent\\GPBMetadata\xea\x02\x14Fusion::Proto::Agentb\x06proto3"
 
 var (
@@ -698,28 +982,35 @@ func file_agent_agent_message_proto_rawDescGZIP() []byte {
 	return file_agent_agent_message_proto_rawDescData
 }
 
-var file_agent_agent_message_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_agent_agent_message_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_agent_agent_message_proto_goTypes = []any{
-	(*AllAgentsRequest)(nil),           // 0: fusion.proto.agent.AllAgentsRequest
-	(*AllAgentsResponse)(nil),          // 1: fusion.proto.agent.AllAgentsResponse
-	(*GetAgentResponse)(nil),           // 2: fusion.proto.agent.GetAgentResponse
-	(*GetAgentsByUserRequest)(nil),     // 3: fusion.proto.agent.GetAgentsByUserRequest
-	(*GetAgentsByProjectRequest)(nil),  // 4: fusion.proto.agent.GetAgentsByProjectRequest
-	(*GetAgentUsersRequest)(nil),       // 5: fusion.proto.agent.GetAgentUsersRequest
-	(*GetAgentUsersResponse)(nil),      // 6: fusion.proto.agent.GetAgentUsersResponse
-	(*GetAgentUsersResponse_Data)(nil), // 7: fusion.proto.agent.GetAgentUsersResponse.Data
-	(*timestamppb.Timestamp)(nil),      // 8: google.protobuf.Timestamp
+	(*AllAgentsRequest)(nil),            // 0: fusion.proto.agent.AllAgentsRequest
+	(*AllAgentsResponse)(nil),           // 1: fusion.proto.agent.AllAgentsResponse
+	(*GetAgentResponse)(nil),            // 2: fusion.proto.agent.GetAgentResponse
+	(*GetAgentsByUserRequest)(nil),      // 3: fusion.proto.agent.GetAgentsByUserRequest
+	(*GetAgentsByProjectRequest)(nil),   // 4: fusion.proto.agent.GetAgentsByProjectRequest
+	(*GetAgentUsersRequest)(nil),        // 5: fusion.proto.agent.GetAgentUsersRequest
+	(*GetAgentUsersResponse)(nil),       // 6: fusion.proto.agent.GetAgentUsersResponse
+	(*AgentIDRequest)(nil),              // 7: fusion.proto.agent.AgentIDRequest
+	(*AgentTreeResponse)(nil),           // 8: fusion.proto.agent.AgentTreeResponse
+	(*AgentShortListResponse)(nil),      // 9: fusion.proto.agent.AgentShortListResponse
+	(*AgentIDsResponse)(nil),            // 10: fusion.proto.agent.AgentIDsResponse
+	(*GetAgentUsersResponse_Data)(nil),  // 11: fusion.proto.agent.GetAgentUsersResponse.Data
+	(*AgentShortListResponse_Data)(nil), // 12: fusion.proto.agent.AgentShortListResponse.Data
+	(*timestamppb.Timestamp)(nil),       // 13: google.protobuf.Timestamp
 }
 var file_agent_agent_message_proto_depIdxs = []int32{
-	2, // 0: fusion.proto.agent.AllAgentsResponse.data:type_name -> fusion.proto.agent.GetAgentResponse
-	8, // 1: fusion.proto.agent.GetAgentResponse.create_at:type_name -> google.protobuf.Timestamp
-	8, // 2: fusion.proto.agent.GetAgentResponse.update_at:type_name -> google.protobuf.Timestamp
-	7, // 3: fusion.proto.agent.GetAgentUsersResponse.data:type_name -> fusion.proto.agent.GetAgentUsersResponse.Data
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	2,  // 0: fusion.proto.agent.AllAgentsResponse.data:type_name -> fusion.proto.agent.GetAgentResponse
+	13, // 1: fusion.proto.agent.GetAgentResponse.create_at:type_name -> google.protobuf.Timestamp
+	13, // 2: fusion.proto.agent.GetAgentResponse.update_at:type_name -> google.protobuf.Timestamp
+	11, // 3: fusion.proto.agent.GetAgentUsersResponse.data:type_name -> fusion.proto.agent.GetAgentUsersResponse.Data
+	8,  // 4: fusion.proto.agent.AgentTreeResponse.children:type_name -> fusion.proto.agent.AgentTreeResponse
+	12, // 5: fusion.proto.agent.AgentShortListResponse.data:type_name -> fusion.proto.agent.AgentShortListResponse.Data
+	6,  // [6:6] is the sub-list for method output_type
+	6,  // [6:6] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_agent_agent_message_proto_init() }
@@ -735,7 +1026,7 @@ func file_agent_agent_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_agent_agent_message_proto_rawDesc), len(file_agent_agent_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

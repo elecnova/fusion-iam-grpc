@@ -19,7 +19,6 @@ import (
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	_ "google.golang.org/protobuf/types/known/emptypb"
 	reflect "reflect"
 	unsafe "unsafe"
 )
@@ -35,13 +34,17 @@ var File_agent_agent_service_proto protoreflect.FileDescriptor
 
 const file_agent_agent_service_proto_rawDesc = "" +
 	"\n" +
-	"\x19agent/agent_service.proto\x12\x12fusion.proto.agent\x1a\x19agent/agent_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1bgoogle/protobuf/empty.proto2\xdb\x04\n" +
+	"\x19agent/agent_service.proto\x12\x12fusion.proto.agent\x1a\x19agent/agent_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto2\xbd\t\n" +
 	"\fAgentService\x12z\n" +
 	"\tAllAgents\x12$.fusion.proto.agent.AllAgentsRequest\x1a%.fusion.proto.agent.AllAgentsResponse\" \xdaA\x00\x82\xd3\xe4\x93\x02\x17\x12\x15/3rd-api/v1/agent/all\x12\x97\x01\n" +
 	"\x0fGetAgentsByUser\x12*.fusion.proto.agent.GetAgentsByUserRequest\x1a%.fusion.proto.agent.AllAgentsResponse\"1\xdaA\auser_id\x82\xd3\xe4\x93\x02!\x12\x1f/3rd-api/v1/agent/{user_id}/all\x12\xa3\x01\n" +
 	"\x12GetAgentsByProject\x12-.fusion.proto.agent.GetAgentsByProjectRequest\x1a%.fusion.proto.agent.AllAgentsResponse\"7\xdaA\n" +
 	"project_id\x82\xd3\xe4\x93\x02$\x12\"/3rd-api/v1/agent/{project_id}/all\x12\x8e\x01\n" +
-	"\rGetAgentUsers\x12(.fusion.proto.agent.GetAgentUsersRequest\x1a).fusion.proto.agent.GetAgentUsersResponse\"(\xdaA\x03ids\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/3rd-api/v1/agent/usersB\xaf\x01\n" +
+	"\rGetAgentUsers\x12(.fusion.proto.agent.GetAgentUsersRequest\x1a).fusion.proto.agent.GetAgentUsersResponse\"(\xdaA\x03ids\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/3rd-api/v1/agent/users\x12\x8f\x01\n" +
+	"\fAgentUpChain\x12\".fusion.proto.agent.AgentIDRequest\x1a%.fusion.proto.agent.AgentTreeResponse\"4\xdaA\bagent_id\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/3rd-api/v1/agent/upchain/tree\x12\x93\x01\n" +
+	"\x0eAgentDownChain\x12\".fusion.proto.agent.AgentIDRequest\x1a%.fusion.proto.agent.AgentTreeResponse\"6\xdaA\bagent_id\x82\xd3\xe4\x93\x02%:\x01*\" /3rd-api/v1/agent/downchain/tree\x12\x98\x01\n" +
+	"\x10AgentUpChainList\x12\".fusion.proto.agent.AgentIDRequest\x1a*.fusion.proto.agent.AgentShortListResponse\"4\xdaA\bagent_id\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/3rd-api/v1/agent/upchain/list\x12\x9c\x01\n" +
+	"\x12AgentDownChainList\x12\".fusion.proto.agent.AgentIDRequest\x1a*.fusion.proto.agent.AgentShortListResponse\"6\xdaA\bagent_id\x82\xd3\xe4\x93\x02%:\x01*\" /3rd-api/v1/agent/downchain/listB\xaf\x01\n" +
 	"\x16com.fusion.proto.agentB\x11AgentServiceProtoP\x01Z\x18fusion.proto.agent;agent\xa2\x02\x03FPA\xaa\x02\x12Fusion.Proto.Agent\xca\x02\x12Fusion\\Proto\\Agent\xe2\x02\x1eFusion\\Proto\\Agent\\GPBMetadata\xea\x02\x14Fusion::Proto::Agentb\x06proto3"
 
 var file_agent_agent_service_proto_goTypes = []any{
@@ -49,20 +52,31 @@ var file_agent_agent_service_proto_goTypes = []any{
 	(*GetAgentsByUserRequest)(nil),    // 1: fusion.proto.agent.GetAgentsByUserRequest
 	(*GetAgentsByProjectRequest)(nil), // 2: fusion.proto.agent.GetAgentsByProjectRequest
 	(*GetAgentUsersRequest)(nil),      // 3: fusion.proto.agent.GetAgentUsersRequest
-	(*AllAgentsResponse)(nil),         // 4: fusion.proto.agent.AllAgentsResponse
-	(*GetAgentUsersResponse)(nil),     // 5: fusion.proto.agent.GetAgentUsersResponse
+	(*AgentIDRequest)(nil),            // 4: fusion.proto.agent.AgentIDRequest
+	(*AllAgentsResponse)(nil),         // 5: fusion.proto.agent.AllAgentsResponse
+	(*GetAgentUsersResponse)(nil),     // 6: fusion.proto.agent.GetAgentUsersResponse
+	(*AgentTreeResponse)(nil),         // 7: fusion.proto.agent.AgentTreeResponse
+	(*AgentShortListResponse)(nil),    // 8: fusion.proto.agent.AgentShortListResponse
 }
 var file_agent_agent_service_proto_depIdxs = []int32{
 	0, // 0: fusion.proto.agent.AgentService.AllAgents:input_type -> fusion.proto.agent.AllAgentsRequest
 	1, // 1: fusion.proto.agent.AgentService.GetAgentsByUser:input_type -> fusion.proto.agent.GetAgentsByUserRequest
 	2, // 2: fusion.proto.agent.AgentService.GetAgentsByProject:input_type -> fusion.proto.agent.GetAgentsByProjectRequest
 	3, // 3: fusion.proto.agent.AgentService.GetAgentUsers:input_type -> fusion.proto.agent.GetAgentUsersRequest
-	4, // 4: fusion.proto.agent.AgentService.AllAgents:output_type -> fusion.proto.agent.AllAgentsResponse
-	4, // 5: fusion.proto.agent.AgentService.GetAgentsByUser:output_type -> fusion.proto.agent.AllAgentsResponse
-	4, // 6: fusion.proto.agent.AgentService.GetAgentsByProject:output_type -> fusion.proto.agent.AllAgentsResponse
-	5, // 7: fusion.proto.agent.AgentService.GetAgentUsers:output_type -> fusion.proto.agent.GetAgentUsersResponse
-	4, // [4:8] is the sub-list for method output_type
-	0, // [0:4] is the sub-list for method input_type
+	4, // 4: fusion.proto.agent.AgentService.AgentUpChain:input_type -> fusion.proto.agent.AgentIDRequest
+	4, // 5: fusion.proto.agent.AgentService.AgentDownChain:input_type -> fusion.proto.agent.AgentIDRequest
+	4, // 6: fusion.proto.agent.AgentService.AgentUpChainList:input_type -> fusion.proto.agent.AgentIDRequest
+	4, // 7: fusion.proto.agent.AgentService.AgentDownChainList:input_type -> fusion.proto.agent.AgentIDRequest
+	5, // 8: fusion.proto.agent.AgentService.AllAgents:output_type -> fusion.proto.agent.AllAgentsResponse
+	5, // 9: fusion.proto.agent.AgentService.GetAgentsByUser:output_type -> fusion.proto.agent.AllAgentsResponse
+	5, // 10: fusion.proto.agent.AgentService.GetAgentsByProject:output_type -> fusion.proto.agent.AllAgentsResponse
+	6, // 11: fusion.proto.agent.AgentService.GetAgentUsers:output_type -> fusion.proto.agent.GetAgentUsersResponse
+	7, // 12: fusion.proto.agent.AgentService.AgentUpChain:output_type -> fusion.proto.agent.AgentTreeResponse
+	7, // 13: fusion.proto.agent.AgentService.AgentDownChain:output_type -> fusion.proto.agent.AgentTreeResponse
+	8, // 14: fusion.proto.agent.AgentService.AgentUpChainList:output_type -> fusion.proto.agent.AgentShortListResponse
+	8, // 15: fusion.proto.agent.AgentService.AgentDownChainList:output_type -> fusion.proto.agent.AgentShortListResponse
+	8, // [8:16] is the sub-list for method output_type
+	0, // [0:8] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
