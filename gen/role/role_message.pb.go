@@ -1716,15 +1716,14 @@ const file_role_role_message_proto_rawDesc = "" +
 	"project_id\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18(R\n" +
 	"project_id\"$\n" +
 	"\x12CreateRoleResponse\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"\xc6\x01\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\xc8\x01\n" +
 	"\x14DuplicateRoleRequest\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18(R\x02id\x12;\n" +
 	"\x04name\x18\x02 \x03(\v2\x1b.fusion.proto.role.RoleNameB\n" +
 	"\xbaH\a\x92\x01\x04\b\x01\x102R\x04name\x12*\n" +
-	"\vdescription\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\vdescription\x12*\n" +
+	"\vdescription\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\vdescription\x12,\n" +
 	"\n" +
-	"project_id\x18\x04 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\n" +
+	"project_id\x18\x04 \x03(\tB\f\xbaH\t\x92\x01\x06\b\x01\x10\xc0\x84=R\n" +
 	"project_id\"\xab\x02\n" +
 	"\x11UpdateRoleRequest\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18(R\x02id\x12;\n" +
@@ -1798,10 +1797,9 @@ const file_role_role_message_proto_rawDesc = "" +
 	"\x04type\x18\x04 \x01(\x05R\x04type\x12\x18\n" +
 	"\achannel\x18\x05 \x01(\x05R\achannel\"G\n" +
 	"\x14GetUserRolesResponse\x12/\n" +
-	"\x04data\x18\x01 \x03(\v2\x1b.fusion.proto.role.UserRoleR\x04data\"4\n" +
-	"\x14GetRolesByIDsRequest\x12\x1c\n" +
-	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"K\n" +
+	"\x04data\x18\x01 \x03(\v2\x1b.fusion.proto.role.UserRoleR\x04data\"6\n" +
+	"\x14GetRolesByIDsRequest\x12\x1e\n" +
+	"\x03ids\x18\x01 \x03(\tB\f\xbaH\t\x92\x01\x06\b\x01\x10\xc0\x84=R\x03ids\"K\n" +
 	"\x15GetRolesByIDsResponse\x122\n" +
 	"\x04data\x18\x01 \x03(\v2\x1e.fusion.proto.role.RoleKeyInfoR\x04data\"Y\n" +
 	"\vRoleKeyInfo\x12\x0e\n" +

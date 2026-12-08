@@ -936,17 +936,14 @@ const file_agent_agent_message_proto_rawDesc = "" +
 	"\x05state\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\x02(\x01H\x01R\x05state\x88\x01\x01B\f\n" +
 	"\n" +
 	"_parent_idB\b\n" +
-	"\x06_state\"G\n" +
-	"\x19GetAgentsByProjectRequest\x12*\n" +
+	"\x06_state\"I\n" +
+	"\x19GetAgentsByProjectRequest\x12,\n" +
 	"\n" +
-	"project_id\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\n" +
-	"project_id\"Z\n" +
-	"\x14GetAgentUsersRequest\x12\x1c\n" +
-	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\x12$\n" +
-	"\auser_id\x18\x02 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\auser_id\"\xa1\x01\n" +
+	"project_id\x18\x01 \x03(\tB\f\xbaH\t\x92\x01\x06\b\x01\x10\xc0\x84=R\n" +
+	"project_id\"^\n" +
+	"\x14GetAgentUsersRequest\x12\x1e\n" +
+	"\x03ids\x18\x01 \x03(\tB\f\xbaH\t\x92\x01\x06\b\x01\x10\xc0\x84=R\x03ids\x12&\n" +
+	"\auser_id\x18\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\b\x01\x10\xc0\x84=R\auser_id\"\xa1\x01\n" +
 	"\x15GetAgentUsersResponse\x12B\n" +
 	"\x04data\x18\x01 \x03(\v2..fusion.proto.agent.GetAgentUsersResponse.DataR\x04data\x1aD\n" +
 	"\x04Data\x12\x0e\n" +

@@ -447,12 +447,11 @@ var File_translation_translation_message_proto protoreflect.FileDescriptor
 
 const file_translation_translation_message_proto_rawDesc = "" +
 	"\n" +
-	"%translation/translation_message.proto\x12\x18fusion.proto.translation\x1a\x1bbuf/validate/validate.proto\"O\n" +
+	"%translation/translation_message.proto\x12\x18fusion.proto.translation\x1a\x1bbuf/validate/validate.proto\"Q\n" +
 	"\x0eMapKeysRequest\x12\x1d\n" +
 	"\x04lang\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\n" +
-	"R\x04lang\x12\x1e\n" +
-	"\x04keys\x18\x02 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04keys\"\x9b\x01\n" +
+	"R\x04lang\x12 \n" +
+	"\x04keys\x18\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\b\x01\x10\xc0\x84=R\x04keys\"\x9b\x01\n" +
 	"\x13KeysLangTranslation\x12K\n" +
 	"\x04data\x18\x01 \x03(\v27.fusion.proto.translation.KeysLangTranslation.DataEntryR\x04data\x1a7\n" +
 	"\tDataEntry\x12\x10\n" +
