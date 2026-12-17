@@ -51,6 +51,7 @@ const (
 	UserService_GetByIDs_FullMethodName         = "/fusion.proto.user.UserService/GetByIDs"
 	UserService_GetByName_FullMethodName        = "/fusion.proto.user.UserService/GetByName"
 	UserService_GetByNames_FullMethodName       = "/fusion.proto.user.UserService/GetByNames"
+	UserService_GetUsersByAgent_FullMethodName  = "/fusion.proto.user.UserService/GetUsersByAgent"
 )
 
 // UserServiceClient is the client API for UserService service.
@@ -103,6 +104,8 @@ type UserServiceClient interface {
 	GetByName(ctx context.Context, in *GetByNameRequest, opts ...grpc.CallOption) (*GetNameResponse, error)
 	// 根据用户名列表获取用户名和昵称
 	GetByNames(ctx context.Context, in *GetByNamesRequest, opts ...grpc.CallOption) (*GetNamesResponse, error)
+	// 根据渠道ID获取用户列表
+	GetUsersByAgent(ctx context.Context, in *GetUsersByAgentRequest, opts ...grpc.CallOption) (*GetUsersByAgentResponse, error)
 }
 
 type userServiceClient struct {
@@ -336,6 +339,16 @@ func (c *userServiceClient) GetByNames(ctx context.Context, in *GetByNamesReques
 	return out, nil
 }
 
+func (c *userServiceClient) GetUsersByAgent(ctx context.Context, in *GetUsersByAgentRequest, opts ...grpc.CallOption) (*GetUsersByAgentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUsersByAgentResponse)
+	err := c.cc.Invoke(ctx, UserService_GetUsersByAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UserServiceServer is the server API for UserService service.
 // All implementations must embed UnimplementedUserServiceServer
 // for forward compatibility.
@@ -386,6 +399,8 @@ type UserServiceServer interface {
 	GetByName(context.Context, *GetByNameRequest) (*GetNameResponse, error)
 	// 根据用户名列表获取用户名和昵称
 	GetByNames(context.Context, *GetByNamesRequest) (*GetNamesResponse, error)
+	// 根据渠道ID获取用户列表
+	GetUsersByAgent(context.Context, *GetUsersByAgentRequest) (*GetUsersByAgentResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
 }
 
@@ -461,6 +476,9 @@ func (UnimplementedUserServiceServer) GetByName(context.Context, *GetByNameReque
 }
 func (UnimplementedUserServiceServer) GetByNames(context.Context, *GetByNamesRequest) (*GetNamesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetByNames not implemented")
+}
+func (UnimplementedUserServiceServer) GetUsersByAgent(context.Context, *GetUsersByAgentRequest) (*GetUsersByAgentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetUsersByAgent not implemented")
 }
 func (UnimplementedUserServiceServer) mustEmbedUnimplementedUserServiceServer() {}
 func (UnimplementedUserServiceServer) testEmbeddedByValue()                     {}
@@ -868,6 +886,24 @@ func _UserService_GetByNames_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserService_GetUsersByAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUsersByAgentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).GetUsersByAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_GetUsersByAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).GetUsersByAgent(ctx, req.(*GetUsersByAgentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // UserService_ServiceDesc is the grpc.ServiceDesc for UserService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -958,6 +994,10 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetByNames",
 			Handler:    _UserService_GetByNames_Handler,
+		},
+		{
+			MethodName: "GetUsersByAgent",
+			Handler:    _UserService_GetUsersByAgent_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

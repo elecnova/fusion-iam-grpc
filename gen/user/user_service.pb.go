@@ -35,7 +35,7 @@ var File_user_user_service_proto protoreflect.FileDescriptor
 
 const file_user_user_service_proto_rawDesc = "" +
 	"\n" +
-	"\x17user/user_service.proto\x12\x11fusion.proto.user\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17user/user_message.proto2\xde\x17\n" +
+	"\x17user/user_service.proto\x12\x11fusion.proto.user\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17user/user_message.proto2\xf6\x18\n" +
 	"\vUserService\x12\x9f\x01\n" +
 	"\n" +
 	"CreateUser\x12$.fusion.proto.user.CreateUserRequest\x1a\".fusion.proto.user.GetUserResponse\"G\xdaA)name,email,nick_name,language,description\x82\xd3\xe4\x93\x02\x15:\x01*\"\x10/3rd-api/v1/user\x12n\n" +
@@ -63,7 +63,8 @@ const file_user_user_service_proto_rawDesc = "" +
 	"\bGetByIDs\x12\".fusion.proto.user.GetByIDsRequest\x1a#.fusion.proto.user.GetNamesResponse\"%\xdaA\x02id\x82\xd3\xe4\x93\x02\x1a\x12\x18/3rd-api/v1/user/get_ids\x12~\n" +
 	"\tGetByName\x12#.fusion.proto.user.GetByNameRequest\x1a\".fusion.proto.user.GetNameResponse\"(\xdaA\x04name\x82\xd3\xe4\x93\x02\x1b\x12\x19/3rd-api/v1/user/get_name\x12\x82\x01\n" +
 	"\n" +
-	"GetByNames\x12$.fusion.proto.user.GetByNamesRequest\x1a#.fusion.proto.user.GetNamesResponse\")\xdaA\x04name\x82\xd3\xe4\x93\x02\x1c\x12\x1a/3rd-api/v1/user/get_namesB\xa7\x01\n" +
+	"GetByNames\x12$.fusion.proto.user.GetByNamesRequest\x1a#.fusion.proto.user.GetNamesResponse\")\xdaA\x04name\x82\xd3\xe4\x93\x02\x1c\x12\x1a/3rd-api/v1/user/get_names\x12\x95\x01\n" +
+	"\x0fGetUsersByAgent\x12).fusion.proto.user.GetUsersByAgentRequest\x1a*.fusion.proto.user.GetUsersByAgentResponse\"+\xdaA\x02id\x82\xd3\xe4\x93\x02 \x12\x1e/3rd-api/v1/user/get_by_agentsB\xa7\x01\n" +
 	"\x15com.fusion.proto.userB\x10UserServiceProtoP\x01Z\x16fusion.proto.user;user\xa2\x02\x03FPU\xaa\x02\x11Fusion.Proto.User\xca\x02\x11Fusion\\Proto\\User\xe2\x02\x1dFusion\\Proto\\User\\GPBMetadata\xea\x02\x13Fusion::Proto::Userb\x06proto3"
 
 var file_user_user_service_proto_goTypes = []any{
@@ -89,14 +90,16 @@ var file_user_user_service_proto_goTypes = []any{
 	(*GetByIDsRequest)(nil),         // 19: fusion.proto.user.GetByIDsRequest
 	(*GetByNameRequest)(nil),        // 20: fusion.proto.user.GetByNameRequest
 	(*GetByNamesRequest)(nil),       // 21: fusion.proto.user.GetByNamesRequest
-	(*GetUserResponse)(nil),         // 22: fusion.proto.user.GetUserResponse
-	(*emptypb.Empty)(nil),           // 23: google.protobuf.Empty
-	(*ListUsersResponse)(nil),       // 24: fusion.proto.user.ListUsersResponse
-	(*AllUsersResponse)(nil),        // 25: fusion.proto.user.AllUsersResponse
-	(*CheckUserResponse)(nil),       // 26: fusion.proto.user.CheckUserResponse
-	(*ChangeAvatarResponse)(nil),    // 27: fusion.proto.user.ChangeAvatarResponse
-	(*GetNameResponse)(nil),         // 28: fusion.proto.user.GetNameResponse
-	(*GetNamesResponse)(nil),        // 29: fusion.proto.user.GetNamesResponse
+	(*GetUsersByAgentRequest)(nil),  // 22: fusion.proto.user.GetUsersByAgentRequest
+	(*GetUserResponse)(nil),         // 23: fusion.proto.user.GetUserResponse
+	(*emptypb.Empty)(nil),           // 24: google.protobuf.Empty
+	(*ListUsersResponse)(nil),       // 25: fusion.proto.user.ListUsersResponse
+	(*AllUsersResponse)(nil),        // 26: fusion.proto.user.AllUsersResponse
+	(*CheckUserResponse)(nil),       // 27: fusion.proto.user.CheckUserResponse
+	(*ChangeAvatarResponse)(nil),    // 28: fusion.proto.user.ChangeAvatarResponse
+	(*GetNameResponse)(nil),         // 29: fusion.proto.user.GetNameResponse
+	(*GetNamesResponse)(nil),        // 30: fusion.proto.user.GetNamesResponse
+	(*GetUsersByAgentResponse)(nil), // 31: fusion.proto.user.GetUsersByAgentResponse
 }
 var file_user_user_service_proto_depIdxs = []int32{
 	0,  // 0: fusion.proto.user.UserService.CreateUser:input_type -> fusion.proto.user.CreateUserRequest
@@ -121,30 +124,32 @@ var file_user_user_service_proto_depIdxs = []int32{
 	19, // 19: fusion.proto.user.UserService.GetByIDs:input_type -> fusion.proto.user.GetByIDsRequest
 	20, // 20: fusion.proto.user.UserService.GetByName:input_type -> fusion.proto.user.GetByNameRequest
 	21, // 21: fusion.proto.user.UserService.GetByNames:input_type -> fusion.proto.user.GetByNamesRequest
-	22, // 22: fusion.proto.user.UserService.CreateUser:output_type -> fusion.proto.user.GetUserResponse
-	23, // 23: fusion.proto.user.UserService.DeleteUser:output_type -> google.protobuf.Empty
-	23, // 24: fusion.proto.user.UserService.UpdateUser:output_type -> google.protobuf.Empty
-	23, // 25: fusion.proto.user.UserService.UpdateUserState:output_type -> google.protobuf.Empty
-	23, // 26: fusion.proto.user.UserService.UpdateUserExtend:output_type -> google.protobuf.Empty
-	22, // 27: fusion.proto.user.UserService.GetUser:output_type -> fusion.proto.user.GetUserResponse
-	22, // 28: fusion.proto.user.UserService.GetUserByName:output_type -> fusion.proto.user.GetUserResponse
-	22, // 29: fusion.proto.user.UserService.GetUserByEmail:output_type -> fusion.proto.user.GetUserResponse
-	22, // 30: fusion.proto.user.UserService.GetUserByMobile:output_type -> fusion.proto.user.GetUserResponse
-	24, // 31: fusion.proto.user.UserService.ListUsers:output_type -> fusion.proto.user.ListUsersResponse
-	25, // 32: fusion.proto.user.UserService.AllUsers:output_type -> fusion.proto.user.AllUsersResponse
-	23, // 33: fusion.proto.user.UserService.ResetPassword:output_type -> google.protobuf.Empty
-	23, // 34: fusion.proto.user.UserService.ChangePassword:output_type -> google.protobuf.Empty
-	23, // 35: fusion.proto.user.UserService.ValidatePassword:output_type -> google.protobuf.Empty
-	26, // 36: fusion.proto.user.UserService.CheckName:output_type -> fusion.proto.user.CheckUserResponse
-	26, // 37: fusion.proto.user.UserService.CheckEmail:output_type -> fusion.proto.user.CheckUserResponse
-	26, // 38: fusion.proto.user.UserService.CheckMobile:output_type -> fusion.proto.user.CheckUserResponse
-	27, // 39: fusion.proto.user.UserService.ChangeAvatar:output_type -> fusion.proto.user.ChangeAvatarResponse
-	28, // 40: fusion.proto.user.UserService.GetByID:output_type -> fusion.proto.user.GetNameResponse
-	29, // 41: fusion.proto.user.UserService.GetByIDs:output_type -> fusion.proto.user.GetNamesResponse
-	28, // 42: fusion.proto.user.UserService.GetByName:output_type -> fusion.proto.user.GetNameResponse
-	29, // 43: fusion.proto.user.UserService.GetByNames:output_type -> fusion.proto.user.GetNamesResponse
-	22, // [22:44] is the sub-list for method output_type
-	0,  // [0:22] is the sub-list for method input_type
+	22, // 22: fusion.proto.user.UserService.GetUsersByAgent:input_type -> fusion.proto.user.GetUsersByAgentRequest
+	23, // 23: fusion.proto.user.UserService.CreateUser:output_type -> fusion.proto.user.GetUserResponse
+	24, // 24: fusion.proto.user.UserService.DeleteUser:output_type -> google.protobuf.Empty
+	24, // 25: fusion.proto.user.UserService.UpdateUser:output_type -> google.protobuf.Empty
+	24, // 26: fusion.proto.user.UserService.UpdateUserState:output_type -> google.protobuf.Empty
+	24, // 27: fusion.proto.user.UserService.UpdateUserExtend:output_type -> google.protobuf.Empty
+	23, // 28: fusion.proto.user.UserService.GetUser:output_type -> fusion.proto.user.GetUserResponse
+	23, // 29: fusion.proto.user.UserService.GetUserByName:output_type -> fusion.proto.user.GetUserResponse
+	23, // 30: fusion.proto.user.UserService.GetUserByEmail:output_type -> fusion.proto.user.GetUserResponse
+	23, // 31: fusion.proto.user.UserService.GetUserByMobile:output_type -> fusion.proto.user.GetUserResponse
+	25, // 32: fusion.proto.user.UserService.ListUsers:output_type -> fusion.proto.user.ListUsersResponse
+	26, // 33: fusion.proto.user.UserService.AllUsers:output_type -> fusion.proto.user.AllUsersResponse
+	24, // 34: fusion.proto.user.UserService.ResetPassword:output_type -> google.protobuf.Empty
+	24, // 35: fusion.proto.user.UserService.ChangePassword:output_type -> google.protobuf.Empty
+	24, // 36: fusion.proto.user.UserService.ValidatePassword:output_type -> google.protobuf.Empty
+	27, // 37: fusion.proto.user.UserService.CheckName:output_type -> fusion.proto.user.CheckUserResponse
+	27, // 38: fusion.proto.user.UserService.CheckEmail:output_type -> fusion.proto.user.CheckUserResponse
+	27, // 39: fusion.proto.user.UserService.CheckMobile:output_type -> fusion.proto.user.CheckUserResponse
+	28, // 40: fusion.proto.user.UserService.ChangeAvatar:output_type -> fusion.proto.user.ChangeAvatarResponse
+	29, // 41: fusion.proto.user.UserService.GetByID:output_type -> fusion.proto.user.GetNameResponse
+	30, // 42: fusion.proto.user.UserService.GetByIDs:output_type -> fusion.proto.user.GetNamesResponse
+	29, // 43: fusion.proto.user.UserService.GetByName:output_type -> fusion.proto.user.GetNameResponse
+	30, // 44: fusion.proto.user.UserService.GetByNames:output_type -> fusion.proto.user.GetNamesResponse
+	31, // 45: fusion.proto.user.UserService.GetUsersByAgent:output_type -> fusion.proto.user.GetUsersByAgentResponse
+	23, // [23:46] is the sub-list for method output_type
+	0,  // [0:23] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

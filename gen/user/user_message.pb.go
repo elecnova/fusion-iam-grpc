@@ -2437,6 +2437,150 @@ func (x *GetByIDsRequest) GetId() []string {
 	return nil
 }
 
+type GetUsersByAgentRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 渠道ID
+	Id            []string `protobuf:"bytes,1,rep,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUsersByAgentRequest) Reset() {
+	*x = GetUsersByAgentRequest{}
+	mi := &file_user_user_message_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUsersByAgentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUsersByAgentRequest) ProtoMessage() {}
+
+func (x *GetUsersByAgentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_user_user_message_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUsersByAgentRequest.ProtoReflect.Descriptor instead.
+func (*GetUsersByAgentRequest) Descriptor() ([]byte, []int) {
+	return file_user_user_message_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *GetUsersByAgentRequest) GetId() []string {
+	if x != nil {
+		return x.Id
+	}
+	return nil
+}
+
+type GetUsersByAgentResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 用户id
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 用户名称
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 用户昵称
+	NickName string `protobuf:"bytes,3,opt,name=nick_name,proto3" json:"nick_name,omitempty"`
+	// 电子邮箱
+	Email string `protobuf:"bytes,4,opt,name=email,proto3" json:"email,omitempty"`
+	// 手机号码
+	Mobile string `protobuf:"bytes,5,opt,name=mobile,proto3" json:"mobile,omitempty"`
+	// 语种偏好
+	Language string `protobuf:"bytes,7,opt,name=language,proto3" json:"language,omitempty"`
+	// 用户状态(1-正常 2-禁用 3-锁定)
+	State         int32 `protobuf:"varint,8,opt,name=state,proto3" json:"state,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUsersByAgentResponse) Reset() {
+	*x = GetUsersByAgentResponse{}
+	mi := &file_user_user_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUsersByAgentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUsersByAgentResponse) ProtoMessage() {}
+
+func (x *GetUsersByAgentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_user_user_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUsersByAgentResponse.ProtoReflect.Descriptor instead.
+func (*GetUsersByAgentResponse) Descriptor() ([]byte, []int) {
+	return file_user_user_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *GetUsersByAgentResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *GetUsersByAgentResponse) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *GetUsersByAgentResponse) GetNickName() string {
+	if x != nil {
+		return x.NickName
+	}
+	return ""
+}
+
+func (x *GetUsersByAgentResponse) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *GetUsersByAgentResponse) GetMobile() string {
+	if x != nil {
+		return x.Mobile
+	}
+	return ""
+}
+
+func (x *GetUsersByAgentResponse) GetLanguage() string {
+	if x != nil {
+		return x.Language
+	}
+	return ""
+}
+
+func (x *GetUsersByAgentResponse) GetState() int32 {
+	if x != nil {
+		return x.State
+	}
+	return 0
+}
+
 type GetNamesResponse_UserNameInfo struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 用户ID
@@ -2451,7 +2595,7 @@ type GetNamesResponse_UserNameInfo struct {
 
 func (x *GetNamesResponse_UserNameInfo) Reset() {
 	*x = GetNamesResponse_UserNameInfo{}
-	mi := &file_user_user_message_proto_msgTypes[31]
+	mi := &file_user_user_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2463,7 +2607,7 @@ func (x *GetNamesResponse_UserNameInfo) String() string {
 func (*GetNamesResponse_UserNameInfo) ProtoMessage() {}
 
 func (x *GetNamesResponse_UserNameInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_user_user_message_proto_msgTypes[31]
+	mi := &file_user_user_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2719,7 +2863,17 @@ const file_user_user_message_proto_rawDesc = "" +
 	"\x0eGetByIDRequest\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18(R\x02id\"+\n" +
 	"\x0fGetByIDsRequest\x12\x18\n" +
-	"\x02id\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x02id*9\n" +
+	"\x02id\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x02id\"2\n" +
+	"\x16GetUsersByAgentRequest\x12\x18\n" +
+	"\x02id\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x02id\"\xbb\x01\n" +
+	"\x17GetUsersByAgentResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1c\n" +
+	"\tnick_name\x18\x03 \x01(\tR\tnick_name\x12\x14\n" +
+	"\x05email\x18\x04 \x01(\tR\x05email\x12\x16\n" +
+	"\x06mobile\x18\x05 \x01(\tR\x06mobile\x12\x1a\n" +
+	"\blanguage\x18\a \x01(\tR\blanguage\x12\x14\n" +
+	"\x05state\x18\b \x01(\x05R\x05state*9\n" +
 	"\x06Result\x12\x16\n" +
 	"\x12RESULT_UNSPECIFIED\x10\x00\x12\v\n" +
 	"\aSUCCESS\x10\x01\x12\n" +
@@ -2745,7 +2899,7 @@ func file_user_user_message_proto_rawDescGZIP() []byte {
 }
 
 var file_user_user_message_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_user_user_message_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
+var file_user_user_message_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
 var file_user_user_message_proto_goTypes = []any{
 	(Result)(0),                           // 0: fusion.proto.user.Result
 	(AvatarContentType)(0),                // 1: fusion.proto.user.AvatarContentType
@@ -2780,22 +2934,24 @@ var file_user_user_message_proto_goTypes = []any{
 	(*GetNamesResponse)(nil),              // 30: fusion.proto.user.GetNamesResponse
 	(*GetByIDRequest)(nil),                // 31: fusion.proto.user.GetByIDRequest
 	(*GetByIDsRequest)(nil),               // 32: fusion.proto.user.GetByIDsRequest
-	(*GetNamesResponse_UserNameInfo)(nil), // 33: fusion.proto.user.GetNamesResponse.UserNameInfo
-	(*timestamppb.Timestamp)(nil),         // 34: google.protobuf.Timestamp
+	(*GetUsersByAgentRequest)(nil),        // 33: fusion.proto.user.GetUsersByAgentRequest
+	(*GetUsersByAgentResponse)(nil),       // 34: fusion.proto.user.GetUsersByAgentResponse
+	(*GetNamesResponse_UserNameInfo)(nil), // 35: fusion.proto.user.GetNamesResponse.UserNameInfo
+	(*timestamppb.Timestamp)(nil),         // 36: google.protobuf.Timestamp
 }
 var file_user_user_message_proto_depIdxs = []int32{
-	34, // 0: fusion.proto.user.CreateUserRequest.expire_at:type_name -> google.protobuf.Timestamp
-	34, // 1: fusion.proto.user.UpdateUserRequest.expire_at:type_name -> google.protobuf.Timestamp
-	34, // 2: fusion.proto.user.GetUserResponse.create_at:type_name -> google.protobuf.Timestamp
-	34, // 3: fusion.proto.user.GetUserResponse.update_at:type_name -> google.protobuf.Timestamp
-	34, // 4: fusion.proto.user.GetUserResponse.expire_at:type_name -> google.protobuf.Timestamp
+	36, // 0: fusion.proto.user.CreateUserRequest.expire_at:type_name -> google.protobuf.Timestamp
+	36, // 1: fusion.proto.user.UpdateUserRequest.expire_at:type_name -> google.protobuf.Timestamp
+	36, // 2: fusion.proto.user.GetUserResponse.create_at:type_name -> google.protobuf.Timestamp
+	36, // 3: fusion.proto.user.GetUserResponse.update_at:type_name -> google.protobuf.Timestamp
+	36, // 4: fusion.proto.user.GetUserResponse.expire_at:type_name -> google.protobuf.Timestamp
 	12, // 5: fusion.proto.user.GetUserResponse.role_sys:type_name -> fusion.proto.user.UserRoleSystem
 	11, // 6: fusion.proto.user.ListUsersResponse.data:type_name -> fusion.proto.user.GetUserResponse
 	11, // 7: fusion.proto.user.AllUsersResponse.data:type_name -> fusion.proto.user.GetUserResponse
 	25, // 8: fusion.proto.user.ChangeAvatarRequest.meta:type_name -> fusion.proto.user.ChangeAvatarMeta
 	1,  // 9: fusion.proto.user.ChangeAvatarMeta.content_type:type_name -> fusion.proto.user.AvatarContentType
 	0,  // 10: fusion.proto.user.ChangeAvatarResponse.result:type_name -> fusion.proto.user.Result
-	33, // 11: fusion.proto.user.GetNamesResponse.name_info:type_name -> fusion.proto.user.GetNamesResponse.UserNameInfo
+	35, // 11: fusion.proto.user.GetNamesResponse.name_info:type_name -> fusion.proto.user.GetNamesResponse.UserNameInfo
 	12, // [12:12] is the sub-list for method output_type
 	12, // [12:12] is the sub-list for method input_type
 	12, // [12:12] is the sub-list for extension type_name
@@ -2820,14 +2976,14 @@ func file_user_user_message_proto_init() {
 		(*ChangeAvatarRequest_Chunk)(nil),
 	}
 	file_user_user_message_proto_msgTypes[26].OneofWrappers = []any{}
-	file_user_user_message_proto_msgTypes[31].OneofWrappers = []any{}
+	file_user_user_message_proto_msgTypes[33].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_user_user_message_proto_rawDesc), len(file_user_user_message_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   32,
+			NumMessages:   34,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
