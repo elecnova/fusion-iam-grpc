@@ -2496,8 +2496,10 @@ type GetUsersByAgentResponse struct {
 	Mobile string `protobuf:"bytes,5,opt,name=mobile,proto3" json:"mobile,omitempty"`
 	// 语种偏好
 	Language string `protobuf:"bytes,7,opt,name=language,proto3" json:"language,omitempty"`
+	// 所属渠道ID
+	AgentId string `protobuf:"bytes,8,opt,name=agent_id,proto3" json:"agent_id,omitempty"`
 	// 用户状态(1-正常 2-禁用 3-锁定)
-	State         int32 `protobuf:"varint,8,opt,name=state,proto3" json:"state,omitempty"`
+	State         int32 `protobuf:"varint,9,opt,name=state,proto3" json:"state,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2570,6 +2572,13 @@ func (x *GetUsersByAgentResponse) GetMobile() string {
 func (x *GetUsersByAgentResponse) GetLanguage() string {
 	if x != nil {
 		return x.Language
+	}
+	return ""
+}
+
+func (x *GetUsersByAgentResponse) GetAgentId() string {
+	if x != nil {
+		return x.AgentId
 	}
 	return ""
 }
@@ -2865,15 +2874,16 @@ const file_user_user_message_proto_rawDesc = "" +
 	"\x0fGetByIDsRequest\x12\x18\n" +
 	"\x02id\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x02id\"2\n" +
 	"\x16GetUsersByAgentRequest\x12\x18\n" +
-	"\x02id\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x02id\"\xbb\x01\n" +
+	"\x02id\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x02id\"\xd7\x01\n" +
 	"\x17GetUsersByAgentResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1c\n" +
 	"\tnick_name\x18\x03 \x01(\tR\tnick_name\x12\x14\n" +
 	"\x05email\x18\x04 \x01(\tR\x05email\x12\x16\n" +
 	"\x06mobile\x18\x05 \x01(\tR\x06mobile\x12\x1a\n" +
-	"\blanguage\x18\a \x01(\tR\blanguage\x12\x14\n" +
-	"\x05state\x18\b \x01(\x05R\x05state*9\n" +
+	"\blanguage\x18\a \x01(\tR\blanguage\x12\x1a\n" +
+	"\bagent_id\x18\b \x01(\tR\bagent_id\x12\x14\n" +
+	"\x05state\x18\t \x01(\x05R\x05state*9\n" +
 	"\x06Result\x12\x16\n" +
 	"\x12RESULT_UNSPECIFIED\x10\x00\x12\v\n" +
 	"\aSUCCESS\x10\x01\x12\n" +
